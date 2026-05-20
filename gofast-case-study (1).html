@@ -1,0 +1,811 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GoFast — Brand Identity & Guidelines | Wixnova Case Study</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600;1,700&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            wix: {
+              bg: '#0a0a0a',
+              card: '#111111',
+              border: '#1a1a1a',
+              green: '#a3e635',
+              greenhover: '#84cc16',
+              gray: '#737373',
+              lightgray: '#a3a3a3',
+              white: '#f5f5f5',
+            },
+            gblue: '#1A3EE8',
+            gblack: '#0A0A0A',
+            gwhite: '#E4E7F5',
+            ggray: '#6B7280',
+          },
+          fontFamily: {
+            barlow: ['Barlow', 'sans-serif'],
+            dmsans: ['DM Sans', 'sans-serif'],
+          },
+        }
+      }
+    }
+  </script>
+  <style>
+    html { scroll-behavior: smooth; }
+    body { font-family: 'DM Sans', sans-serif; background-color: #0a0a0a; color: #e5e5e5; }
+    .font-barlow { font-family: 'Barlow', sans-serif; }
+    .font-dmsans { font-family: 'DM Sans', sans-serif; }
+    .text-wixgreen { color: #a3e635; }
+    .bg-wixgreen { background-color: #a3e635; }
+    .border-wixgreen { border-color: #a3e635; }
+    .bg-wixcard { background-color: #111111; }
+    .border-wixborder { border-color: #1a1a1a; }
+    .text-wixgray { color: #737373; }
+    .text-wixwhite { color: #f5f5f5; }
+    .hero-overlay { background: linear-gradient(180deg, rgba(10,10,10,0.3) 0%, rgba(10,10,10,0.85) 100%); }
+    .section-divider { height: 1px; background: linear-gradient(90deg, transparent, rgba(163,230,53,0.2), transparent); }
+    .nav-blur { backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); }
+    .image-hover { transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.5s ease; }
+    .image-hover:hover { transform: translateY(-6px); box-shadow: 0 30px 60px rgba(0,0,0,0.5); }
+    .fade-in { opacity: 0; transform: translateY(30px); transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1); }
+    .fade-in.visible { opacity: 1; transform: translateY(0); }
+    .stagger-1 { transition-delay: 0.1s; }
+    .stagger-2 { transition-delay: 0.2s; }
+    .stagger-3 { transition-delay: 0.3s; }
+    .stagger-4 { transition-delay: 0.4s; }
+    .color-swatch { transition: transform 0.3s ease, box-shadow 0.3s ease; }
+    .color-swatch:hover { transform: translateY(-4px); box-shadow: 0 20px 40px rgba(0,0,0,0.3); }
+    .mockup-card { transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1); }
+    .mockup-card:hover { transform: translateY(-8px); }
+    .btn-wix { background-color: #a3e635; color: #0a0a0a; transition: all 0.3s ease; }
+    .btn-wix:hover { background-color: #84cc16; transform: translateY(-2px); box-shadow: 0 10px 30px rgba(163,230,53,0.2); }
+    .btn-outline { border: 1px solid #333; color: #e5e5e5; transition: all 0.3s ease; }
+    .btn-outline:hover { border-color: #a3e635; color: #a3e635; }
+    .tag-pill { background: rgba(163,230,53,0.08); border: 1px solid rgba(163,230,53,0.15); color: #a3e635; }
+    ::selection { background: rgba(163,230,53,0.3); color: #fff; }
+    .glow-green { box-shadow: 0 0 40px rgba(163,230,53,0.08); }
+    .stat-card { background: linear-gradient(135deg, rgba(163,230,53,0.03) 0%, rgba(17,17,17,1) 100%); }
+    .quote-accent { border-left: 3px solid #a3e635; }
+    .nav-link { position: relative; }
+    .nav-link::after { content: ''; position: absolute; bottom: -4px; left: 0; width: 0; height: 1.5px; background: #a3e635; transition: width 0.3s ease; }
+    .nav-link:hover::after { width: 100%; }
+    .mobile-menu { transform: translateX(100%); transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1); }
+    .mobile-menu.open { transform: translateX(0); }
+    .img-caption { font-size: 0.8rem; color: #525252; margin-top: 0.75rem; text-align: center; }
+  </style>
+</head>
+<body class="antialiased overflow-x-hidden">
+
+  <!-- Navigation -->
+  <nav id="navbar" class="fixed top-0 left-0 right-0 z-50 nav-blur bg-[#0a0a0a]/90 border-b border-white/[0.04] transition-all duration-300">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8">
+      <div class="flex items-center justify-between h-18 lg:h-20">
+        <a href="#" class="flex items-center gap-2.5 group">
+          <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" class="group-hover:scale-105 transition-transform">
+            <rect width="32" height="32" rx="8" fill="#a3e635"/>
+            <path d="M8 12h4l2 8 2-8h4l2 8 2-8h4" stroke="#0a0a0a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span class="font-barlow font-bold text-xl text-white tracking-tight">Wixnova</span>
+        </a>
+        <div class="hidden md:flex items-center gap-8">
+          <a href="#overview" class="nav-link text-sm font-dmsans text-[#a3a3a3] hover:text-white transition-colors">Overview</a>
+          <a href="#challenge" class="nav-link text-sm font-dmsans text-[#a3a3a3] hover:text-white transition-colors">Challenge</a>
+          <a href="#strategy" class="nav-link text-sm font-dmsans text-[#a3a3a3] hover:text-white transition-colors">Strategy</a>
+          <a href="#identity" class="nav-link text-sm font-dmsans text-[#a3a3a3] hover:text-white transition-colors">Identity</a>
+          <a href="#applications" class="nav-link text-sm font-dmsans text-[#a3a3a3] hover:text-white transition-colors">Applications</a>
+          <a href="#results" class="nav-link text-sm font-dmsans text-[#a3a3a3] hover:text-white transition-colors">Results</a>
+        </div>
+        <a href="https://wixnova.com" target="_blank" class="hidden md:inline-flex items-center gap-2 btn-wix font-dmsans font-semibold text-sm px-5 py-2.5 rounded-full">
+          Book a Call <i class="fas fa-arrow-right text-xs"></i>
+        </a>
+        <button id="mobile-menu-btn" class="md:hidden text-white p-2">
+          <i class="fas fa-bars text-lg"></i>
+        </button>
+      </div>
+    </div>
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="hidden md:hidden bg-[#111] border-t border-white/5">
+      <div class="px-6 py-4 space-y-3">
+        <a href="#overview" class="block text-sm text-[#a3a3a3] hover:text-white py-2 transition-colors">Overview</a>
+        <a href="#challenge" class="block text-sm text-[#a3a3a3] hover:text-white py-2 transition-colors">Challenge</a>
+        <a href="#strategy" class="block text-sm text-[#a3a3a3] hover:text-white py-2 transition-colors">Strategy</a>
+        <a href="#identity" class="block text-sm text-[#a3a3a3] hover:text-white py-2 transition-colors">Identity</a>
+        <a href="#applications" class="block text-sm text-[#a3a3a3] hover:text-white py-2 transition-colors">Applications</a>
+        <a href="#results" class="block text-sm text-[#a3a3a3] hover:text-white py-2 transition-colors">Results</a>
+        <a href="https://wixnova.com" target="_blank" class="block text-sm text-wixgreen font-semibold py-2">Book a Call</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="relative min-h-screen flex items-center justify-center overflow-hidden pt-20">
+    <div class="absolute inset-0">
+      <img src="01-hero-main.jpg" alt="GoFast Brand Identity" class="w-full h-full object-cover">
+      <div class="hero-overlay absolute inset-0"></div>
+    </div>
+    <div class="relative z-10 max-w-7xl mx-auto px-6 lg:px-8 text-center">
+      <div class="fade-in">
+        <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/5 border border-white/10 mb-8">
+          <span class="w-1.5 h-1.5 rounded-full bg-wixgreen"></span>
+          <span class="font-dmsans text-wixgreen text-xs tracking-[0.2em] uppercase font-medium">Brand Identity & Guidelines</span>
+        </div>
+        <h1 class="font-barlow font-bold italic text-5xl sm:text-7xl lg:text-8xl text-white mb-6 leading-[0.95]">
+          GoFast
+        </h1>
+        <p class="font-dmsans text-xl sm:text-2xl text-[#a3a3a3] max-w-2xl mx-auto mb-4 font-light">
+          Logistics & Last-Mile Delivery
+        </p>
+        <p class="font-dmsans text-[#737373] max-w-xl mx-auto mb-12">
+          A complete visual identity built for real-world operations. From shipping containers to app screens — one system, everywhere.
+        </p>
+        <div class="flex flex-wrap items-center justify-center gap-6 text-sm font-dmsans text-[#525252]">
+          <span class="flex items-center gap-2"><i class="fas fa-building text-wixgreen text-xs"></i> Client: GoFast</span>
+          <span class="flex items-center gap-2"><i class="fas fa-briefcase text-wixgreen text-xs"></i> Agency: Wixnova</span>
+          <span class="flex items-center gap-2"><i class="fas fa-calendar text-wixgreen text-xs"></i> Year: 2026</span>
+        </div>
+      </div>
+    </div>
+    <div class="absolute bottom-10 left-1/2 -translate-x-1/2 animate-bounce">
+      <a href="#overview" class="text-[#525252] hover:text-wixgreen transition-colors">
+        <i class="fas fa-chevron-down text-xl"></i>
+      </a>
+    </div>
+  </section>
+
+  <!-- Project Overview -->
+  <section id="overview" class="py-24 lg:py-32 bg-[#0a0a0a]">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8">
+      <div class="grid lg:grid-cols-2 gap-16 items-center">
+        <div class="fade-in">
+          <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-wixgreen/5 border border-wixgreen/10 mb-6">
+            <span class="font-dmsans text-wixgreen text-xs tracking-[0.15em] uppercase font-medium">Project Overview</span>
+          </div>
+          <h2 class="font-barlow font-bold text-4xl lg:text-5xl text-white mb-8 leading-tight">
+            Last-mile delivery is a <span class="italic text-wixgreen">trust business.</span>
+          </h2>
+          <div class="space-y-4 font-dmsans text-[#a3a3a3] text-lg leading-relaxed">
+            <p>Customers can't see the warehouse, the route, or the operations. All they ever see is the brand. For GoFast, that meant every single touchpoint needed to communicate the same thing instantly: <span class="text-white font-medium">we are fast, and you can count on us.</span></p>
+            <p>A scooter cutting through traffic. A box left at a doorstep. A rider in a uniform. Each one a brand moment. Each one either building confidence or quietly eroding it.</p>
+            <p class="text-white">Wixnova was brought in to build a complete visual identity from scratch. Something that could hold up in the real world, not just look good in a deck.</p>
+          </div>
+        </div>
+        <div class="fade-in stagger-2">
+          <div class="relative">
+            <img src="02-who-we-are.jpg" alt="GoFast Overview" class="w-full rounded-2xl image-hover">
+            <div class="absolute -bottom-4 -right-4 w-24 h-24 border border-wixgreen/20 rounded-2xl hidden lg:block"></div>
+            <div class="absolute -top-4 -left-4 w-24 h-24 border border-wixgreen/20 rounded-2xl hidden lg:block"></div>
+          </div>
+        </div>
+      </div>
+      <!-- Project Meta -->
+      <div class="mt-20 grid grid-cols-2 md:grid-cols-4 gap-4 fade-in stagger-3">
+        <div class="bg-[#111] border border-white/[0.04] rounded-xl p-6 text-center">
+          <i class="fas fa-user-tie text-wixgreen text-xl mb-3"></i>
+          <p class="text-[#525252] text-xs uppercase tracking-wider mb-1 font-dmsans">Client</p>
+          <p class="text-white font-barlow font-semibold">GoFast</p>
+        </div>
+        <div class="bg-[#111] border border-white/[0.04] rounded-xl p-6 text-center">
+          <i class="fas fa-truck-fast text-wixgreen text-xl mb-3"></i>
+          <p class="text-[#525252] text-xs uppercase tracking-wider mb-1 font-dmsans">Industry</p>
+          <p class="text-white font-barlow font-semibold">Logistics & Delivery</p>
+        </div>
+        <div class="bg-[#111] border border-white/[0.04] rounded-xl p-6 text-center">
+          <i class="fas fa-palette text-wixgreen text-xl mb-3"></i>
+          <p class="text-[#525252] text-xs uppercase tracking-wider mb-1 font-dmsans">Scope</p>
+          <p class="text-white font-barlow font-semibold">Brand Strategy & Identity</p>
+        </div>
+        <div class="bg-[#111] border border-white/[0.04] rounded-xl p-6 text-center">
+          <i class="fas fa-calendar-check text-wixgreen text-xl mb-3"></i>
+          <p class="text-[#525252] text-xs uppercase tracking-wider mb-1 font-dmsans">Year</p>
+          <p class="text-white font-barlow font-semibold">2026</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="section-divider max-w-4xl mx-auto"></div>
+
+  <!-- The Challenge -->
+  <section id="challenge" class="py-24 lg:py-32 bg-[#0a0a0a]">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8">
+      <div class="max-w-3xl mx-auto text-center mb-16 fade-in">
+        <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-wixgreen/5 border border-wixgreen/10 mb-6">
+          <span class="font-dmsans text-wixgreen text-xs tracking-[0.15em] uppercase font-medium">The Challenge</span>
+        </div>
+        <h2 class="font-barlow font-bold text-4xl lg:text-5xl text-white mb-6">A brand that looked like a different company everywhere you found it.</h2>
+      </div>
+      <div class="grid lg:grid-cols-2 gap-12 items-start">
+        <div class="fade-in">
+          <img src="01-hero-main.jpg" alt="GoFast Before Rebrand" class="w-full rounded-2xl image-hover">
+          <p class="img-caption font-dmsans">Previous inconsistent brand application across touchpoints</p>
+        </div>
+        <div class="space-y-4 fade-in stagger-2">
+          <div class="bg-[#111] border border-white/[0.04] rounded-xl p-6 hover:border-wixgreen/20 transition-colors">
+            <div class="flex items-start gap-4">
+              <div class="w-10 h-10 rounded-lg bg-wixgreen/10 flex items-center justify-center flex-shrink-0 mt-1">
+                <i class="fas fa-exclamation-triangle text-wixgreen text-sm"></i>
+              </div>
+              <div>
+                <h3 class="font-barlow font-semibold text-white text-lg mb-2">No Visual System</h3>
+                <p class="font-dmsans text-[#a3a3a3] text-sm leading-relaxed">Before the rebrand, GoFast had no real visual system to speak of. Logo usage was inconsistent across vehicle liveries, packaging, digital platforms, and uniforms.</p>
+              </div>
+            </div>
+          </div>
+          <div class="bg-[#111] border border-white/[0.04] rounded-xl p-6 hover:border-wixgreen/20 transition-colors">
+            <div class="flex items-start gap-4">
+              <div class="w-10 h-10 rounded-lg bg-wixgreen/10 flex items-center justify-center flex-shrink-0 mt-1">
+                <i class="fas fa-random text-wixgreen text-sm"></i>
+              </div>
+              <div>
+                <h3 class="font-barlow font-semibold text-white text-lg mb-2">Fragmented Execution</h3>
+                <p class="font-dmsans text-[#a3a3a3] text-sm leading-relaxed">Different teams used different versions. Some stretched, some recolored, some entirely improvised. The brand looked like a different company depending on where you found it.</p>
+              </div>
+            </div>
+          </div>
+          <div class="bg-[#111] border border-white/[0.04] rounded-xl p-6 hover:border-wixgreen/20 transition-colors">
+            <div class="flex items-start gap-4">
+              <div class="w-10 h-10 rounded-lg bg-wixgreen/10 flex items-center justify-center flex-shrink-0 mt-1">
+                <i class="fas fa-shield-halved text-wixgreen text-sm"></i>
+              </div>
+              <div>
+                <h3 class="font-barlow font-semibold text-white text-lg mb-2">Trust at Stake</h3>
+                <p class="font-dmsans text-[#a3a3a3] text-sm leading-relaxed">That's a problem in any industry. In logistics, where trust is everything, it's a serious liability. Every inconsistent touchpoint quietly eroded customer confidence.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="section-divider max-w-4xl mx-auto"></div>
+
+  <!-- Strategic Foundation -->
+  <section id="strategy" class="py-24 lg:py-32 bg-[#111]">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8">
+      <div class="max-w-3xl mx-auto text-center mb-16 fade-in">
+        <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-wixgreen/5 border border-wixgreen/10 mb-6">
+          <span class="font-dmsans text-wixgreen text-xs tracking-[0.15em] uppercase font-medium">Strategic Foundation</span>
+        </div>
+        <h2 class="font-barlow font-bold text-4xl lg:text-5xl text-white mb-6">Built on clarity, speed, and trust.</h2>
+        <p class="font-dmsans text-[#a3a3a3] text-lg">Before we designed a single pixel, we defined what GoFast stands for — and what it promises every customer.</p>
+      </div>
+      <div class="grid md:grid-cols-3 gap-6">
+        <div class="fade-in bg-[#0a0a0a] border border-white/[0.04] rounded-2xl p-8 hover:border-wixgreen/20 transition-all duration-300 group">
+          <div class="w-12 h-12 rounded-xl bg-wixgreen/10 flex items-center justify-center mb-6 group-hover:bg-wixgreen/15 transition-colors">
+            <i class="fas fa-bullseye text-wixgreen text-xl"></i>
+          </div>
+          <h3 class="font-barlow font-bold text-2xl text-white mb-4">Mission</h3>
+          <p class="font-dmsans text-[#a3a3a3] leading-relaxed">To make last-mile delivery feel effortless and reliable. Every package, every route, every interaction — engineered to build confidence at every step.</p>
+        </div>
+        <div class="fade-in stagger-1 bg-[#0a0a0a] border border-white/[0.04] rounded-2xl p-8 hover:border-wixgreen/20 transition-all duration-300 group">
+          <div class="w-12 h-12 rounded-xl bg-wixgreen/10 flex items-center justify-center mb-6 group-hover:bg-wixgreen/15 transition-colors">
+            <i class="fas fa-bolt text-wixgreen text-xl"></i>
+          </div>
+          <h3 class="font-barlow font-bold text-2xl text-white mb-4">Personality</h3>
+          <p class="font-dmsans text-[#a3a3a3] leading-relaxed">Fast, precise, and human. GoFast doesn't shout — it delivers. The brand voice is confident without being arrogant, efficient without being cold.</p>
+        </div>
+        <div class="fade-in stagger-2 bg-[#0a0a0a] border border-white/[0.04] rounded-2xl p-8 hover:border-wixgreen/20 transition-all duration-300 group">
+          <div class="w-12 h-12 rounded-xl bg-wixgreen/10 flex items-center justify-center mb-6 group-hover:bg-wixgreen/15 transition-colors">
+            <i class="fas fa-handshake text-wixgreen text-xl"></i>
+          </div>
+          <h3 class="font-barlow font-bold text-2xl text-white mb-4">Promise</h3>
+          <p class="font-dmsans text-[#a3a3a3] leading-relaxed">"We show up, we move fast, and we don't let you down." A simple promise that every visual and verbal touchpoint is designed to keep.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="section-divider max-w-4xl mx-auto"></div>
+
+  <!-- Visual Identity — Logo -->
+  <section id="identity" class="py-24 lg:py-32 bg-[#0a0a0a]">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8">
+      <div class="max-w-3xl mx-auto text-center mb-16 fade-in">
+        <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-wixgreen/5 border border-wixgreen/10 mb-6">
+          <span class="font-dmsans text-wixgreen text-xs tracking-[0.15em] uppercase font-medium">Visual Identity</span>
+        </div>
+        <h2 class="font-barlow font-bold text-4xl lg:text-5xl text-white mb-6">The Logo</h2>
+        <p class="font-dmsans text-[#a3a3a3] text-lg">A wordmark built for speed, with a detail that grounds it in place.</p>
+      </div>
+      <div class="grid lg:grid-cols-2 gap-12 items-center mb-20">
+        <div class="fade-in">
+          <img src="03-logo-variations.jpg" alt="GoFast Logo Variations" class="w-full rounded-2xl image-hover">
+        </div>
+        <div class="fade-in stagger-2 space-y-6">
+          <div class="space-y-4">
+            <h3 class="font-barlow font-bold text-2xl text-white">Barlow Bold Italic</h3>
+            <p class="font-dmsans text-[#a3a3a3] text-lg leading-relaxed">The GoFast wordmark is set in <span class="text-white font-medium">Barlow Bold Italic</span>, a typeface with natural forward momentum built into its structure. The italic axis communicates speed without resorting to cliché arrows or motion lines.</p>
+          </div>
+          <div class="space-y-4">
+            <h3 class="font-barlow font-bold text-2xl text-white">The Location Pin</h3>
+            <p class="font-dmsans text-[#a3a3a3] text-lg leading-relaxed">The defining detail is the <span class="text-white font-medium">location pin</span>, placed as a terminal mark at the end of the wordmark. It's a small call, but it earns its place. It grounds the brand in the idea of place and delivery, adds a proprietary character that a plain wordmark wouldn't have, and holds its legibility at any scale — from a tiny app icon to the side of a shipping container.</p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <span class="tag-pill px-3 py-1 rounded-full text-xs font-dmsans">Blue on White</span>
+            <span class="tag-pill px-3 py-1 rounded-full text-xs font-dmsans">White on Blue</span>
+            <span class="tag-pill px-3 py-1 rounded-full text-xs font-dmsans">Blue on Black</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Logo Guidelines -->
+      <div class="mb-20">
+        <div class="max-w-3xl mx-auto text-center mb-12 fade-in">
+          <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-wixgreen/5 border border-wixgreen/10 mb-6">
+            <span class="font-dmsans text-wixgreen text-xs tracking-[0.15em] uppercase font-medium">Logo Guidelines</span>
+          </div>
+          <h3 class="font-barlow font-bold text-3xl text-white mb-4">Clear rules for real-world application.</h3>
+        </div>
+        <div class="grid lg:grid-cols-2 gap-8">
+          <div class="fade-in">
+            <img src="04-exclusion-zone.jpg" alt="GoFast Logo Exclusion Zone" class="w-full rounded-2xl image-hover">
+            <p class="img-caption font-dmsans">Exclusion zone defined at 2x cap-height</p>
+          </div>
+          <div class="fade-in stagger-2 flex flex-col justify-center">
+            <div class="bg-[#111] border border-white/[0.04] rounded-2xl p-8">
+              <h4 class="font-barlow font-bold text-xl text-white mb-4">Exclusion Zone</h4>
+              <p class="font-dmsans text-[#a3a3a3] mb-6">The exclusion zone is set at <span class="text-white font-medium">2x the cap-height on all four sides.</span> Simple enough that anyone can follow it without a rulebook in front of them.</p>
+              <p class="font-dmsans text-[#a3a3a3] mb-6">This wasn't designed as a formality. It was designed for the rider applying a sticker on a busy morning, for the printer who's never heard of brand guidelines, for the developer who needs a quick answer.</p>
+              <div class="flex items-center gap-3 text-wixgreen">
+                <i class="fas fa-check-circle text-sm"></i>
+                <span class="font-dmsans text-sm">The logo never gets crowded. It always lands with impact.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Color System -->
+      <div class="mb-20">
+        <div class="max-w-3xl mx-auto text-center mb-12 fade-in">
+          <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-wixgreen/5 border border-wixgreen/10 mb-6">
+            <span class="font-dmsans text-wixgreen text-xs tracking-[0.15em] uppercase font-medium">Color System</span>
+          </div>
+          <h3 class="font-barlow font-bold text-3xl text-white mb-4">Chosen for real-world performance.</h3>
+          <p class="font-dmsans text-[#a3a3a3]">Not just what looks good on a screen — what holds up on a truck, in direct sunlight, on embroidery, and at 3 AM on a phone screen.</p>
+        </div>
+        <div class="fade-in">
+          <img src="05-color-palette.jpg" alt="GoFast Color Palette" class="w-full rounded-2xl image-hover mb-8">
+        </div>
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 fade-in stagger-2">
+          <div class="color-swatch bg-gblue rounded-xl p-6 text-white">
+            <p class="font-barlow font-bold text-lg mb-1">Blue</p>
+            <p class="font-dmsans text-xs text-white/70 mb-3">Primary brand colour</p>
+            <p class="font-dmsans text-sm font-mono">#1A3EE8</p>
+            <p class="font-dmsans text-xs text-white/60 mt-1">RGB: 26 · 62 · 232</p>
+            <p class="font-dmsans text-xs text-white/60">CMYK: 89 · 73 · 0 · 9</p>
+          </div>
+          <div class="color-swatch bg-gblack rounded-xl p-6 text-white border border-white/10">
+            <p class="font-barlow font-bold text-lg mb-1">Black</p>
+            <p class="font-dmsans text-xs text-white/70 mb-3">Secondary & structure</p>
+            <p class="font-dmsans text-sm font-mono">#0A0A0A</p>
+            <p class="font-dmsans text-xs text-white/60 mt-1">RGB: 10 · 10 · 10</p>
+            <p class="font-dmsans text-xs text-white/60">CMYK: 0 · 0 · 0 · 96</p>
+          </div>
+          <div class="color-swatch bg-gwhite rounded-xl p-6 text-gblack">
+            <p class="font-barlow font-bold text-lg mb-1">Cloud White</p>
+            <p class="font-dmsans text-xs text-gblack/60 mb-3">Backgrounds & surfaces</p>
+            <p class="font-dmsans text-sm font-mono">#E4E7F5</p>
+            <p class="font-dmsans text-xs text-gblack/50 mt-1">RGB: 228 · 231 · 245</p>
+            <p class="font-dmsans text-xs text-gblack/50">CMYK: 7 · 6 · 0 · 4</p>
+          </div>
+          <div class="color-swatch bg-ggray rounded-xl p-6 text-white">
+            <p class="font-barlow font-bold text-lg mb-1">Muted Gray</p>
+            <p class="font-dmsans text-xs text-white/70 mb-3">Captions & placeholders</p>
+            <p class="font-dmsans text-sm font-mono">#6B7280</p>
+            <p class="font-dmsans text-xs text-white/60 mt-1">RGB: 107 · 114 · 128</p>
+            <p class="font-dmsans text-xs text-white/60">CMYK: 16 · 11 · 0 · 50</p>
+          </div>
+        </div>
+        <div class="mt-8 bg-[#111] border border-white/[0.04] rounded-xl p-6 fade-in stagger-3">
+          <p class="font-dmsans text-[#a3a3a3] text-sm"><i class="fas fa-info-circle text-wixgreen mr-2"></i>The primary blue (#1A3EE8) was stress-tested across vehicle liveries, uniform embroidery, large-format print, and digital screens. It holds its energy and distinctiveness across all of them.</p>
+        </div>
+      </div>
+
+      <!-- Typography -->
+      <div>
+        <div class="max-w-3xl mx-auto text-center mb-12 fade-in">
+          <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-wixgreen/5 border border-wixgreen/10 mb-6">
+            <span class="font-dmsans text-wixgreen text-xs tracking-[0.15em] uppercase font-medium">Typography</span>
+          </div>
+          <h3 class="font-barlow font-bold text-3xl text-white mb-4">Two typefaces. One coherent voice.</h3>
+        </div>
+        <div class="grid lg:grid-cols-2 gap-8">
+          <div class="fade-in">
+            <img src="06-typography.jpg" alt="GoFast Typography System" class="w-full rounded-2xl image-hover">
+          </div>
+          <div class="fade-in stagger-2 space-y-6">
+            <div class="bg-[#111] border border-white/[0.04] rounded-xl p-6">
+              <div class="flex items-center gap-3 mb-3">
+                <span class="font-barlow font-bold italic text-2xl text-wixgreen">Barlow</span>
+                <span class="px-2 py-0.5 rounded bg-wixgreen/10 text-wixgreen text-xs font-dmsans">Brand Moments</span>
+              </div>
+              <p class="font-dmsans text-[#a3a3a3] text-sm">Reserved for the logo and high-impact brand moments. Its condensed, forward-leaning structure carries authority and energy. It never appears in body copy or UI text.</p>
+            </div>
+            <div class="bg-[#111] border border-white/[0.04] rounded-xl p-6">
+              <div class="flex items-center gap-3 mb-3">
+                <span class="font-dmsans font-semibold text-2xl text-wixgreen">DM Sans</span>
+                <span class="px-2 py-0.5 rounded bg-wixgreen/10 text-wixgreen text-xs font-dmsans">Everything Else</span>
+              </div>
+              <p class="font-dmsans text-[#a3a3a3] text-sm">Handles everything else. Body copy, buttons, labels, app screens, packaging text. Clean, geometric, and highly legible even at small sizes. Available in Regular, Medium, Semi Bold, and Bold.</p>
+            </div>
+            <div class="bg-wixgreen/5 border border-wixgreen/10 rounded-xl p-6">
+              <p class="font-dmsans text-[#a3a3a3] text-sm"><i class="fas fa-lightbulb text-wixgreen mr-2"></i>Two typefaces keeps the brand feeling coherent even when different teams in different locations are producing assets at the same time.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="section-divider max-w-4xl mx-auto"></div>
+
+  <!-- Brand Applications -->
+  <section id="applications" class="py-24 lg:py-32 bg-[#111]">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8">
+      <div class="max-w-3xl mx-auto text-center mb-16 fade-in">
+        <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-wixgreen/5 border border-wixgreen/10 mb-6">
+          <span class="font-dmsans text-wixgreen text-xs tracking-[0.15em] uppercase font-medium">Brand in the Real World</span>
+        </div>
+        <h2 class="font-barlow font-bold text-4xl lg:text-5xl text-white mb-6">A system is only as good as how it holds up under pressure.</h2>
+        <p class="font-dmsans text-[#a3a3a3] text-lg">We applied the GoFast identity across every major touchpoint the business encounters day to day.</p>
+      </div>
+
+      <!-- Mobile App -->
+      <div class="mb-24">
+        <div class="grid lg:grid-cols-2 gap-12 items-center">
+          <div class="fade-in order-2 lg:order-1">
+            <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-wixgreen/5 border border-wixgreen/10 mb-4">
+              <span class="font-dmsans text-wixgreen text-xs tracking-[0.15em] uppercase font-medium">01 — Mobile App</span>
+            </div>
+            <h3 class="font-barlow font-bold text-3xl text-white mb-4">The most frequent point of contact.</h3>
+            <p class="font-dmsans text-[#a3a3a3] text-lg leading-relaxed mb-4">The app is likely the most frequent point of contact between GoFast and its customers. The splash screen carries the logo on solid brand blue, reinforcing the identity every time the app is opened.</p>
+            <p class="font-dmsans text-[#a3a3a3] text-lg leading-relaxed">DM Sans governs all UI copy, keeping the digital experience consistent with every physical touchpoint in the system.</p>
+          </div>
+          <div class="fade-in stagger-2 order-1 lg:order-2">
+            <img src="07-phone-mockup.jpg" alt="GoFast Mobile App" class="w-full rounded-2xl image-hover">
+          </div>
+        </div>
+      </div>
+
+      <!-- Staff Uniform -->
+      <div class="mb-24">
+        <div class="grid lg:grid-cols-2 gap-12 items-center">
+          <div class="fade-in">
+            <img src="08-uniform.jpg" alt="GoFast Staff Uniform" class="w-full rounded-2xl image-hover">
+          </div>
+          <div class="fade-in stagger-2">
+            <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-wixgreen/5 border border-wixgreen/10 mb-4">
+              <span class="font-dmsans text-wixgreen text-xs tracking-[0.15em] uppercase font-medium">02 — Staff Uniform</span>
+            </div>
+            <h3 class="font-barlow font-bold text-3xl text-white mb-4">Clean, readable, and visible.</h3>
+            <p class="font-dmsans text-[#a3a3a3] text-lg leading-relaxed">The polo uniform in primary blue with the logo on the chest. Clean, readable, and visible in face-to-face interactions. The uniform doesn't need to do anything complicated. The colour recognisability does the work.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Shipping Container -->
+      <div class="mb-24">
+        <div class="grid lg:grid-cols-2 gap-12 items-center">
+          <div class="fade-in order-2 lg:order-1">
+            <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-wixgreen/5 border border-wixgreen/10 mb-4">
+              <span class="font-dmsans text-wixgreen text-xs tracking-[0.15em] uppercase font-medium">03 — Shipping Container & Fleet</span>
+            </div>
+            <h3 class="font-barlow font-bold text-3xl text-white mb-4">A moving billboard.</h3>
+            <p class="font-dmsans text-[#a3a3a3] text-lg leading-relaxed mb-4">Large-format vehicle branding is where a lot of logistics brands fall apart. For GoFast, we kept it to one rule: the wordmark centred on a brand-blue field at a size that reads clearly from 50 metres away.</p>
+            <p class="font-dmsans text-[#a3a3a3] text-lg leading-relaxed">No tagline, no phone number, no noise. The container becomes a moving billboard reinforcing the brand across the city every single day.</p>
+          </div>
+          <div class="fade-in stagger-2 order-1 lg:order-2">
+            <img src="09-shipping-container.jpg" alt="GoFast Shipping Container" class="w-full rounded-2xl image-hover">
+          </div>
+        </div>
+      </div>
+
+      <!-- Building Signage -->
+      <div class="mb-24">
+        <div class="grid lg:grid-cols-2 gap-12 items-center">
+          <div class="fade-in">
+            <img src="10-building-signage.jpg" alt="GoFast Building Signage" class="w-full rounded-2xl image-hover">
+          </div>
+          <div class="fade-in stagger-2">
+            <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-wixgreen/5 border border-wixgreen/10 mb-4">
+              <span class="font-dmsans text-wixgreen text-xs tracking-[0.15em] uppercase font-medium">04 — Building Signage</span>
+            </div>
+            <h3 class="font-barlow font-bold text-3xl text-white mb-4">One identity, everywhere.</h3>
+            <p class="font-dmsans text-[#a3a3a3] text-lg leading-relaxed">The illuminated box sign uses the same white-on-blue treatment as the vehicle livery. Whether a customer walks past a GoFast hub or watches a scooter go by, the identity feels like one thing, not two.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Stationery -->
+      <div class="mb-24">
+        <div class="grid lg:grid-cols-2 gap-12 items-center">
+          <div class="fade-in order-2 lg:order-1">
+            <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-wixgreen/5 border border-wixgreen/10 mb-4">
+              <span class="font-dmsans text-wixgreen text-xs tracking-[0.15em] uppercase font-medium">05 — Stationery & Brand Extensions</span>
+            </div>
+            <h3 class="font-barlow font-bold text-3xl text-white mb-4">Confident and instantly recognisable.</h3>
+            <p class="font-dmsans text-[#a3a3a3] text-lg leading-relaxed">Business cards, letterheads, tote bags, and water bottles all follow the same system. The card uses a full blue field with the wordmark in white — confident and instantly recognisable. Brand extensions stretch the system without breaking it.</p>
+          </div>
+          <div class="fade-in stagger-2 order-1 lg:order-2">
+            <img src="11-stationery-totebag.jpg" alt="GoFast Stationery and Tote Bag" class="w-full rounded-2xl image-hover">
+          </div>
+        </div>
+      </div>
+
+      <!-- Delivery Rider -->
+      <div class="mb-24">
+        <div class="grid lg:grid-cols-2 gap-12 items-center">
+          <div class="fade-in">
+            <img src="12-delivery-rider.jpg" alt="GoFast Delivery Rider" class="w-full rounded-2xl image-hover">
+          </div>
+          <div class="fade-in stagger-2">
+            <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-wixgreen/5 border border-wixgreen/10 mb-4">
+              <span class="font-dmsans text-wixgreen text-xs tracking-[0.15em] uppercase font-medium">06 — Delivery Rider Experience</span>
+            </div>
+            <h3 class="font-barlow font-bold text-3xl text-white mb-4">The most human part of delivery.</h3>
+            <p class="font-dmsans text-[#a3a3a3] text-lg leading-relaxed">The rider is the most human part of last-mile delivery. When the full system works together — uniform, packaging, and scooter — the customer's first physical interaction with GoFast is a complete brand experience rather than a collection of mismatched pieces.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Hoodie -->
+      <div class="mb-24">
+        <div class="grid lg:grid-cols-2 gap-12 items-center">
+          <div class="fade-in order-2 lg:order-1">
+            <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-wixgreen/5 border border-wixgreen/10 mb-4">
+              <span class="font-dmsans text-wixgreen text-xs tracking-[0.15em] uppercase font-medium">07 — Merchandise</span>
+            </div>
+            <h3 class="font-barlow font-bold text-3xl text-white mb-4">Extending into everyday life.</h3>
+            <p class="font-dmsans text-[#a3a3a3] text-lg leading-relaxed">Wristbands in blue, white, and black each carrying the wordmark. Small items, but they extend the brand into everyday life while staying strictly within the colour and typography system. Nothing breaks.</p>
+          </div>
+          <div class="fade-in stagger-2 order-1 lg:order-2">
+            <img src="13-hoodie.jpg" alt="GoFast Hoodie Merchandise" class="w-full rounded-2xl image-hover">
+          </div>
+        </div>
+      </div>
+
+      <!-- 3D Logo -->
+      <div class="mb-24">
+        <div class="max-w-4xl mx-auto text-center fade-in">
+          <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-wixgreen/5 border border-wixgreen/10 mb-4">
+            <span class="font-dmsans text-wixgreen text-xs tracking-[0.15em] uppercase font-medium">08 — 3D Logo Application</span>
+          </div>
+          <h3 class="font-barlow font-bold text-3xl text-white mb-6">Dimensional presence.</h3>
+          <img src="14-3d-logo.jpg" alt="GoFast 3D Logo" class="w-full rounded-2xl image-hover">
+        </div>
+      </div>
+
+      <!-- Scooter -->
+      <div class="mb-20">
+        <div class="grid lg:grid-cols-2 gap-12 items-center">
+          <div class="fade-in">
+            <img src="15-scooter.jpg" alt="GoFast Delivery Scooter" class="w-full rounded-2xl image-hover">
+          </div>
+          <div class="fade-in stagger-2">
+            <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-wixgreen/5 border border-wixgreen/10 mb-4">
+              <span class="font-dmsans text-wixgreen text-xs tracking-[0.15em] uppercase font-medium">09 — Delivery Scooter</span>
+            </div>
+            <h3 class="font-barlow font-bold text-3xl text-white mb-4">The brand at its most kinetic.</h3>
+            <p class="font-dmsans text-[#a3a3a3] text-lg leading-relaxed">The scooter is the brand at its most kinetic. Full brand-blue body, logo on the delivery box, legible at speed. This is what the system was built for.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="section-divider max-w-4xl mx-auto"></div>
+
+  <!-- Results & Impact -->
+  <section id="results" class="py-24 lg:py-32 bg-[#0a0a0a]">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8">
+      <div class="max-w-3xl mx-auto text-center mb-16 fade-in">
+        <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-wixgreen/5 border border-wixgreen/10 mb-6">
+          <span class="font-dmsans text-wixgreen text-xs tracking-[0.15em] uppercase font-medium">Results & Impact</span>
+        </div>
+        <h2 class="font-barlow font-bold text-4xl lg:text-5xl text-white mb-6">A brand system that works as hard as the business it represents.</h2>
+      </div>
+      <div class="grid md:grid-cols-2 gap-4 mb-12">
+        <div class="fade-in bg-[#111] border border-white/[0.04] rounded-2xl p-8 hover:border-wixgreen/20 transition-all">
+          <div class="flex items-start gap-4">
+            <div class="w-12 h-12 rounded-xl bg-wixgreen/10 flex items-center justify-center flex-shrink-0">
+              <i class="fas fa-check-double text-wixgreen text-xl"></i>
+            </div>
+            <div>
+              <h3 class="font-barlow font-bold text-xl text-white mb-2">One Consistent Identity</h3>
+              <p class="font-dmsans text-[#a3a3a3]">One consistent identity now exists across all touchpoints, from a shipping container to a business card.</p>
+            </div>
+          </div>
+        </div>
+        <div class="fade-in stagger-1 bg-[#111] border border-white/[0.04] rounded-2xl p-8 hover:border-wixgreen/20 transition-all">
+          <div class="flex items-start gap-4">
+            <div class="w-12 h-12 rounded-xl bg-wixgreen/10 flex items-center justify-center flex-shrink-0">
+              <i class="fas fa-book-open text-wixgreen text-xl"></i>
+            </div>
+            <div>
+              <h3 class="font-barlow font-bold text-xl text-white mb-2">Operationally Practical</h3>
+              <p class="font-dmsans text-[#a3a3a3]">A printer, a uniform supplier, or a developer can apply the system correctly without needing a designer in the room.</p>
+            </div>
+          </div>
+        </div>
+        <div class="fade-in stagger-2 bg-[#111] border border-white/[0.04] rounded-2xl p-8 hover:border-wixgreen/20 transition-all">
+          <div class="flex items-start gap-4">
+            <div class="w-12 h-12 rounded-xl bg-wixgreen/10 flex items-center justify-center flex-shrink-0">
+              <i class="fas fa-expand text-wixgreen text-xl"></i>
+            </div>
+            <div>
+              <h3 class="font-barlow font-bold text-xl text-white mb-2">Holds at Every Scale</h3>
+              <p class="font-dmsans text-[#a3a3a3]">The logo holds at every scale — embroidered on a polo, printed on a carton, or on the side of a building. The mark stays intact.</p>
+            </div>
+          </div>
+        </div>
+        <div class="fade-in stagger-3 bg-[#111] border border-white/[0.04] rounded-2xl p-8 hover:border-wixgreen/20 transition-all">
+          <div class="flex items-start gap-4">
+            <div class="w-12 h-12 rounded-xl bg-wixgreen/10 flex items-center justify-center flex-shrink-0">
+              <i class="fas fa-rocket text-wixgreen text-xl"></i>
+            </div>
+            <div>
+              <h3 class="font-barlow font-bold text-xl text-white mb-2">Built to Grow</h3>
+              <p class="font-dmsans text-[#a3a3a3]">The two-colour, two-typeface discipline means the brand can grow into new applications without drifting. New things look like GoFast.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="text-center fade-in">
+        <p class="font-dmsans text-[#a3a3a3] text-lg max-w-2xl mx-auto">GoFast can now add a fleet vehicle, open a new location, or launch something new. The brand will be consistent before anyone has to think about it.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="section-divider max-w-4xl mx-auto"></div>
+
+  <!-- Conclusion & Learnings -->
+  <section class="py-24 lg:py-32 bg-[#111]">
+    <div class="max-w-4xl mx-auto px-6 lg:px-8">
+      <div class="text-center mb-12 fade-in">
+        <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-wixgreen/5 border border-wixgreen/10 mb-6">
+          <span class="font-dmsans text-wixgreen text-xs tracking-[0.15em] uppercase font-medium">Conclusion & Learnings</span>
+        </div>
+        <h2 class="font-barlow font-bold text-4xl lg:text-5xl text-white mb-6">The harder thing is building a system that survives real operations.</h2>
+      </div>
+      <div class="space-y-8 fade-in stagger-2">
+        <div class="bg-[#0a0a0a] border border-white/[0.04] rounded-2xl p-8 lg:p-10">
+          <p class="font-dmsans text-[#a3a3a3] text-lg leading-relaxed mb-6">The easiest thing in branding is to make something that looks impressive in a presentation. The harder thing is building a system that survives contact with real operations. Riders applying stickers on a busy morning. Printers who've never seen a brand guideline. Developers who need an answer in five minutes.</p>
+          <p class="font-dmsans text-[#a3a3a3] text-lg leading-relaxed">That's the standard we held ourselves to on this project.</p>
+        </div>
+        <div class="quote-accent bg-wixgreen/5 border border-wixgreen/10 rounded-2xl p-8 lg:p-10">
+          <p class="font-barlow font-bold italic text-2xl text-white mb-4">"In logistics, the brand is a promise. Every time it's applied, it's either keeping that promise or quietly breaking it. We built GoFast a system that keeps it."</p>
+          <p class="font-dmsans text-wixgreen text-sm">— Wixnova Team</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="section-divider max-w-4xl mx-auto"></div>
+
+  <!-- About Wixnova -->
+  <section class="py-24 lg:py-32 bg-[#0a0a0a]">
+    <div class="max-w-4xl mx-auto px-6 lg:px-8 text-center">
+      <div class="fade-in">
+        <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-wixgreen/5 border border-wixgreen/10 mb-6">
+          <span class="font-dmsans text-wixgreen text-xs tracking-[0.15em] uppercase font-medium">About Wixnova</span>
+        </div>
+        <h2 class="font-barlow font-bold text-4xl lg:text-5xl text-white mb-8">Let's build something that lasts.</h2>
+        <p class="font-dmsans text-[#a3a3a3] text-lg leading-relaxed mb-8 max-w-2xl mx-auto">
+          Wixnova is a full-stack digital solutions agency helping startups, established brands, and scaling companies build digital experiences that improve visibility, strengthen identity, and deliver measurable results. From stunning websites and immersive brand identities to AI-powered marketing and paid advertising — we deliver scalable digital solutions engineered for compounding growth.
+        </p>
+        <div class="flex flex-wrap items-center justify-center gap-6 mb-10">
+          <div class="flex items-center gap-2 text-[#525252] font-dmsans text-sm">
+            <i class="fas fa-globe text-wixgreen"></i>
+            <a href="https://wixnova.com" target="_blank" class="hover:text-wixgreen transition-colors">wixnova.com</a>
+          </div>
+          <div class="flex items-center gap-2 text-[#525252] font-dmsans text-sm">
+            <i class="fas fa-envelope text-wixgreen"></i>
+            <a href="mailto:info@wixnova.com" class="hover:text-wixgreen transition-colors">info@wixnova.com</a>
+          </div>
+        </div>
+        <a href="https://wixnova.com" target="_blank" class="inline-flex items-center gap-2 btn-wix font-dmsans font-semibold px-8 py-4 rounded-full">
+          Visit Wixnova <i class="fas fa-arrow-right text-sm"></i>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-[#0a0a0a] border-t border-white/[0.04] py-8">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="flex items-center gap-2.5">
+        <svg width="28" height="28" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect width="32" height="32" rx="8" fill="#a3e635"/>
+          <path d="M8 12h4l2 8 2-8h4l2 8 2-8h4" stroke="#0a0a0a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span class="font-barlow font-bold italic text-lg text-white">Wixnova</span>
+        <span class="text-[#525252] text-xs font-dmsans">© 2026</span>
+      </div>
+      <div class="flex items-center gap-6">
+        <a href="#overview" class="text-sm font-dmsans text-[#525252] hover:text-white transition-colors">Overview</a>
+        <a href="#challenge" class="text-sm font-dmsans text-[#525252] hover:text-white transition-colors">Challenge</a>
+        <a href="#identity" class="text-sm font-dmsans text-[#525252] hover:text-white transition-colors">Identity</a>
+        <a href="#applications" class="text-sm font-dmsans text-[#525252] hover:text-white transition-colors">Applications</a>
+        <a href="#results" class="text-sm font-dmsans text-[#525252] hover:text-white transition-colors">Results</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Back to Top -->
+  <button id="back-to-top" class="fixed bottom-6 right-6 w-12 h-12 bg-wixgreen text-[#0a0a0a] rounded-full shadow-lg shadow-wixgreen/20 flex items-center justify-center opacity-0 pointer-events-none transition-all duration-300 hover:bg-wixgreenhover z-50">
+    <i class="fas fa-arrow-up"></i>
+  </button>
+
+  <script>
+    // Mobile menu toggle
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    mobileMenuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+    mobileMenu.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+      });
+    });
+
+    // Navbar scroll effect
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      if (window.pageYOffset > 100) {
+        navbar.classList.add('bg-[#0a0a0a]/95', 'shadow-lg', 'shadow-black/20');
+      } else {
+        navbar.classList.remove('bg-[#0a0a0a]/95', 'shadow-lg', 'shadow-black/20');
+      }
+    });
+
+    // Back to top button
+    const backToTop = document.getElementById('back-to-top');
+    window.addEventListener('scroll', () => {
+      if (window.pageYOffset > 600) {
+        backToTop.classList.remove('opacity-0', 'pointer-events-none');
+        backToTop.classList.add('opacity-100', 'pointer-events-auto');
+      } else {
+        backToTop.classList.add('opacity-0', 'pointer-events-none');
+        backToTop.classList.remove('opacity-100', 'pointer-events-auto');
+      }
+    });
+    backToTop.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    // Fade in on scroll
+    const fadeElements = document.querySelectorAll('.fade-in');
+    const fadeObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+    fadeElements.forEach(el => fadeObserver.observe(el));
+
+    // Smooth scroll for anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          const offset = 80;
+          const targetPosition = target.getBoundingClientRect().top + window.pageYOffset - offset;
+          window.scrollTo({ top: targetPosition, behavior: 'smooth' });
+        }
+      });
+    });
+  </script>
+</body>
+</html>
